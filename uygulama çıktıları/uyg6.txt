@@ -1,0 +1,115 @@
+======================================================================
+  UYGULAMA 6: GROEBNER BASIS MINRANK COZUCU
+  Algebraic solving via minors modeling
+  sympy version: 1.14.0
+======================================================================
+
+Mathematical idea:
+  rank(M) <= r  <=>  all (r+1)x(r+1) minors of M = 0
+  M(c) = sum c_k M_k -> minors are polynomials in c_k
+  Groebner basis solves the polynomial system
+  Result: MinRank solution without enumeration
+
+======================================================================
+  SCENARIO: Random GF(5) 3x3 k=3
+  Generic random matrices, verify Groebner = brute-force
+======================================================================
+  Matrices: 3 x 3x3 over GF(5)
+  Target rank: <= 1
+  Rank distribution (sample=124):
+    Rank 2:  16  ###
+    Rank 3: 108  #####################
+  Min rank in span: 2
+
+  --- Brute-Force ---
+    Solutions: 4 (0.000s)
+
+  --- Groebner Basis ---
+    Equations: 1, Variables: 2
+    Groebner basis: 1 polys in 0.001s
+    Solutions: 4 (0.064s)
+
+  --- Comparison ---
+    Groebner solutions: 4
+    Brute-force solutions: 4
+    Common: 4
+    [OK] Groebner matches brute-force!
+      coeffs = (1, 4, 3)
+      coeffs = (1, 0, 1)
+
+======================================================================
+  SCENARIO: UOV GF(5) (v,o)=(2,2) n=4
+  UOV scheme: find oil subspace via MinRank
+======================================================================
+  Matrices: 2 x 4x4 over GF(5)
+  Target rank: <= 2
+  Rank distribution (sample=24):
+    Rank 2:   4  
+    Rank 3:   4  
+    Rank 4:  16  ###
+  Min rank in span: 2
+
+  --- Brute-Force ---
+    Solutions: 1 (0.001s)
+
+  --- Groebner Basis ---
+    Equations: 8, Variables: 1
+    Groebner basis: 1 polys in 0.002s
+    Solutions: 1 (0.017s)
+
+  --- Comparison ---
+    Groebner solutions: 1
+    Brute-force solutions: 1
+    Common: 1
+    [OK] Groebner matches brute-force!
+      coeffs = (1, 1)
+
+======================================================================
+  SCENARIO: Rainbow GF(5) (v1,o1,o2)=(2,2,2)
+  Rainbow scheme: find low-rank combo via Groebner
+======================================================================
+  Matrices: 4 x 6x6 over GF(5)
+  Target rank: <= 2
+  Rank distribution (sample=624):
+    Rank 3:   8  #
+    Rank 4:  20  ####
+    Rank 5: 124  ########################
+    Rank 6: 472  ########################################
+  Min rank in span: 3
+
+  --- Brute-Force ---
+    Solutions: 2 (0.003s)
+
+  --- Groebner Basis ---
+    Equations: 120, Variables: 3
+    Groebner basis: 3 polys in 1.575s
+    Solutions: 2 (8.152s)
+
+  --- Comparison ---
+    Groebner solutions: 2
+    Brute-force solutions: 2
+    Common: 2
+    [OK] Groebner matches brute-force!
+      coeffs = (1, 0, 1, 2)
+      coeffs = (1, 3, 1, 0)
+
+======================================================================
+METHOD COMPARISON
+======================================================================
+
+  Brute-Force vs Groebner Basis:
+
+  | Aspect        | Brute-Force      | Groebner Basis          |
+  |---------------|------------------|-------------------------|
+  | Method        | Enumerate p^k    | Algebraic elimination   |
+  | Complexity    | O(p^k * n^3)     | exp in k, poly in n     |
+  | Best when     | k small (<=5)    | n small, r small        |
+  | Exactness     | Exact (search)   | Exact (symbolic)        |
+  | Scalability   | Dies at k>10     | Can beat brute-force    |
+  | Implementation| Easy             | Complex (sympy/sage)    |
+  | Real attack   | Never            | Support-Minors + XL     |
+
+  Beullens' Rainbow attack used Support-Minors modeling +
+  XL algorithm (not raw Groebner) to achieve ~53h runtime.
+
+PS C:\Users\PC> 

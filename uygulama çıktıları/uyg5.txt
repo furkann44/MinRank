@@ -1,0 +1,90 @@
+PS C:\Users\PC> & C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe c:/Users/PC/Desktop/YL-Dersler/Kriptanaliz/MinRank/uygulamalar/uygulama5_uov.py
+======================================================================
+  UYGULAMA 5: MINRANK ATTACK ON UOV
+  Unbalanced Oil-Vinegar - When Does MinRank Work?
+======================================================================
+
+======================================================================
+  UOV (v,o)=(2,2): n=4, m=2, search 7^2 = 49 combos
+======================================================================
+
+[FOUND WORKING SEED] seed=96
+  lam=[1, 5], rank=2 <= o=2
+
+----------------------------------------------------------------------
+FULL DEMO: MinRank Attack Steps
+----------------------------------------------------------------------
+
+--- Step 1: UOV Key Generation ---
+  Q_0 rank = 4
+  Q_1 rank = 4
+  Central structure check:
+    F_0: rank=4, oil-oil viol=0 [OK]
+    F_1: rank=4, oil-oil viol=0 [OK]
+
+--- Step 2: Rank Distribution (all 7^2 = 49 combos) ---
+  Rank 2:   6  ###
+  Rank 3:   6  ###
+  Rank 4:  36  ##################
+  Min rank = 2 <= o = 2  => MinRank works!
+
+--- Step 3: Low-Rank Combo ---
+  lam = [1, 5]
+  M = 1*Q_0 + 5*Q_1, rank = 2
+    [ 2,  0,  2,  1]
+    [ 0,  5,  4,  5]
+    [ 2,  4,  1,  5]
+    [ 1,  5,  5,  2]
+
+
+--- Step 4: Kernel of Low-Rank Combo ---
+  Nullspace dim = 2
+  w_0 = (6, 2, 1, 0)
+  w_1 = (3, 6, 0, 1)
+
+--- Step 5: Isotropic Test ---
+  (Oil subspace: w^T Q_k w = 0 for ALL k)
+  w^T Q_k w = 0 violations: 8/8
+  [KEY INSIGHT] Kernel is NOT the oil subspace.
+
+--- Step 6: Map to Central Coords ---
+  w_0: vin=(5, 3), oil=(4, 4)  [GENERAL: vin!=0]
+  w_1: vin=(2, 5), oil=(6, 5)  [GENERAL: vin!=0]
+
+  WHY KERNEL != OIL SUBSPACE:
+  For UOV (single layer), ALL central matrices have the SAME oil-oil=0 pattern.
+  A linear combination inherits this pattern but the rank-o combo's
+  kernel contains a MIXTURE of oil and vinegar components.
+  The kernel has dim 2 = o, but the vectors have non-zero vinegar parts.
+  For Rainbow (two layers), the combo's kernel IS the oil subspace
+  because Layer 1 and Layer 2 have DIFFERENT structure.
+
+  CONCLUSION: MinRank on UOV finds low-rank but NOT oil subspace.
+  This is why UOV is SECURE against MinRank attack.
+
+======================================================================
+  UOV (v,o)=(3,2): n=5, m=2, search 7^2 = 49 combos
+======================================================================
+[NO LOW-RANK COMBO] 50 seeds tried, none gave rank <= o=2
+Confirmed: for (v=3,o=2), MinRank enumeration FAILS.
+Expected: v=3 >= o=2. UOV resists simple MinRank.
+Kipnis-Shamir attack exists but needs GF(7^3) ext field.
+
+======================================================================
+UOV vs Rainbow: Security Summary
+======================================================================
+
+              | UOV (single layer)  | Rainbow (two layers)
+  ------------+---------------------+----------------------
+  Structure   | All polys same      | Two different layers
+  MinRank     | Fails for v >= o    | SUCCEEDS
+  Attack      | Kipnis-Shamir       | MinRank + Support-Minors
+  Cost        | q^(v-1) ext field   | Polynomial
+  Status      | NIST-standard Mayon | BROKEN (Beullens 2022)
+
+  UOV with v >= 2o: MinRank attack infeasible.
+  Rainbow's extra structure = more attack surface.
+
+  (v=2,o=2) example: MinRank works for some seeds.
+  (v=3,o=2) example: MinRank always fails (no rank-o combo).
+PS C:\Users\PC> s

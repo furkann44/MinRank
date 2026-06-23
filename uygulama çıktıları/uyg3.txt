@@ -1,0 +1,87 @@
+PS C:\Users\PC> & C:/Users/PC/AppData/Local/Programs/Python/Python312/python.exe c:/Users/PC/Desktop/YL-Dersler/Kriptanaliz/MinRank/uygulamalar/uygulama3_hfe.py
+============================================================
+  UYGULAMA 3: TOY HFE UZERINDE MIRANK SALDIRISI
+  Kipnis-Shamir saldirisi ornegi
+============================================================
+
+Parametreler:
+  Alan: GF(5)
+  Matris boyutu: 3x3
+  Public key matris sayisi: 3
+  Gizli secret ranki: 1
+  Arama uzayi: 5^3 - 1 = 124
+
+-- ADIM 1: Secret uretimi --
+  Gizli katsayilar: [2, 3, 3]
+  Secret kombinasyonu:
+    [ 2,  4,  4]
+    [ 2,  4,  4]
+    [ 1,  2,  2]
+  Secret ranki: 1
+
+-- ADIM 2: Anahtar uretimi (S, T rastgele tersinebilir) --
+  S matrisi (gizli):
+    [ 3,  3,  3]
+    [ 4,  2,  3]
+    [ 0,  1,  0]
+  T matrisi (gizli):
+    [ 4,  0,  2]
+    [ 1,  1,  4]
+    [ 3,  1,  3]
+
+-- ADIM 3: Public key uretimi --
+  Public key: M_i = T * Secret_i * S^(-1)
+
+  Public M_0:
+    [ 1,  2,  4]
+    [ 2,  4,  3]
+    [ 4,  2,  3]
+
+  Public M_1:
+    [ 0,  3,  0]
+    [ 4,  0,  2]
+    [ 1,  4,  0]
+
+  Public M_2:
+    [ 1,  4,  4]
+    [ 3,  3,  0]
+    [ 3,  1,  1]
+
+-- ADIM 4: MinRank saldirisi (Kipnis-Shamir) --
+  Amac: Public matrisler arasinda dusuk rankli kombinasyon bulma
+  Taranan kombinasyon: 49
+  Bulunan katsayilar: (1, 4, 4)
+  Bulunan rank: 1
+  Sure: 0.000000 saniye
+
+-- ADIM 5: Dogrulama --
+  Kurtarilan kombinasyon:
+    [ 0,  0,  0]
+    [ 0,  1,  1]
+    [ 0,  2,  2]
+  Kurtarilan rank: 1
+
+  T^(-1) * kurtarilan * S = secret?
+    [ 1,  2,  2]
+    [ 1,  2,  2]
+    [ 3,  1,  1]
+
+  Turler eslesiyor mu kontrol:
+    Orijinal secret ranki: 1
+    Kurtarilan check ranki: 1
+  Ranklar eslesiyor - turevsel eslik mevcut
+  (Bu Kipnis-Shamir saldirisinin beklenen sonucudur)
+
+-- ADIM 6: Katsayi karsilastirmasi --
+  Orijinal secret katsayilari: [2, 3, 3]
+  Kurtarilan katsayilar:       (1, 4, 4)
+
+-- ADIM 7: Public key analizi --
+  M_0 + M_1 ranki: 3
+  M_0 + M_2 ranki: 3
+  M_1 + M_2 ranki: 3
+
+  Tum rank dagilimi:
+    Rank 1: 4 kombinasyon
+    Rank 2: 24 kombinasyon
+    Rank 3: 96 kombinasyon

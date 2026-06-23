@@ -1,0 +1,59 @@
+PS C:\Users\PC\Desktop\YL-Dersler\Kriptanaliz\MinRank\uygulamalar>  & 'c:\Users\PC\AppData\Local\Programs\Python\Python312\python.exe' 'c:\Users\PC\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher' '55473' '--' 'C:\Users\PC\Desktop\YL-Dersler\Kriptanaliz\MinRank\uygulamalar\uygulama1_minrank_temel.py' 
+============================================================
+  UYGULAMA 1: TEMEL MIRANK COZUCU
+  Brute-Force Yontemi
+============================================================
+
+Parametreler:
+  Alan: GF(7)
+  Matris boyutu: 4x4
+  Matris sayisi: 3
+  Arama uzayi: 7^3 - 1 = 342 kombinasyon
+
+Girdi matrisleri:
+
+  M_0:
+  [ 1,  3,  2,  5]
+  [ 4,  0,  6,  1]
+  [ 2,  5,  3,  4]
+  [ 6,  1,  2,  0]
+
+  M_1:
+  [ 3,  1,  5,  2]
+  [ 0,  4,  1,  6]
+  [ 5,  2,  4,  3]
+  [ 1,  6,  0,  4]
+
+  M_2:
+  [ 2,  6,  4,  1]
+  [ 5,  3,  0,  2]
+  [ 1,  4,  6,  5]
+  [ 3,  0,  5,  6]
+------------------------------------------------------------
+MinRank brute-force aramasi basliyor...
+
+Sonuclar:
+  Minimum rank: 2
+  En iyi katsayilar: c = (1, 1, 0)
+  Hesaplama suresi: 0.000000 saniye
+
+En dusuk rankli dogrusal kombinasyon:
+  1*M_0 + 1*M_1 =
+    [ 4,  4,  0,  0]
+    [ 4,  4,  0,  0]
+    [ 0,  0,  0,  0]
+    [ 0,  0,  2,  4]
+  -> Rank: 2
+------------------------------------------------------------
+Rank Dagilimi:
+
+  Rank 2:   6 kombinasyon  ######
+  Rank 3:  54 kombinasyon  ##################################################
+  Rank 4: 282 kombinasyon  ##################################################
+------------------------------------------------------------
+Istatistikler:
+
+  Toplam deneme: 342
+  Rank 2:   6 (1.8%)
+  Rank 3:  54 (15.8%)
+  Rank 4: 282 (82.5%)
